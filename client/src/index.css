@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #dce0d5;
+    color: #132211;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.03em;
+  }
+}
+
+.botanical-input {
+  @apply w-full bg-transparent border-b border-[#132211] py-2 text-sm text-[#132211] placeholder-[#132211]/55 focus:outline-none focus:border-b-2;
+}
+
+.pill-btn-dark {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#132211] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#233a20] disabled:opacity-50;
+}
+
+.slot-btn {
+  @apply border border-[#132211] px-3.5 py-2 text-xs font-medium text-[#132211] transition hover:bg-[#132211]/10;
+}
+
+.slot-btn-active {
+  @apply border border-[#132211] bg-[#132211] px-3.5 py-2 text-xs font-medium text-white;
+}
