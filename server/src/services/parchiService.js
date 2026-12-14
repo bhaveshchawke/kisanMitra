@@ -1,4 +1,11 @@
+import { createRequire } from 'module';
 import { Resvg } from '@resvg/resvg-js';
+
+const require = createRequire(import.meta.url);
+const FONT_FILES = [
+  require.resolve('dejavu-fonts-ttf/ttf/DejaVuSans.ttf'),
+  require.resolve('dejavu-fonts-ttf/ttf/DejaVuSans-Bold.ttf'),
+];
 
 function escapeXml(str = '') {
   return String(str)
@@ -133,6 +140,11 @@ export function generateDawaiParchiPng({ farmer, cropCase, weather }) {
 
   const resvg = new Resvg(svg, {
     fitTo: { mode: 'width', value: 900 },
+    font: {
+      fontFiles: FONT_FILES,
+      loadSystemFonts: false,
+      defaultFontFamily: 'DejaVu Sans',
+    },
   });
   return resvg.render().asPng();
 }

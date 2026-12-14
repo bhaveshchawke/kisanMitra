@@ -495,12 +495,22 @@ export function verifyWebhook(req, res) {
 }
 
 /**
- * POST /api/webhook — Receive WhatsApp events, reply 200 immediately, process async.
+ * POST /api/webhook — Receive WhatsApp events.
+ * On Vercel serverless, await processing before responding so the lambda isn't frozen mid-flight.
  */
-export function receiveWebhook(req, res) {
+export async function receiveWebhook(req, res) {
   console.log('[Webhook POST] Hit received at', new Date().toISOString());
-  res.sendStatus(200);
 
+  if (process.env.VERCEL) {
+    try {
+      await processIncomingPayload(req.body);
+    } catch (err) {
+      console.error('[Webhook] Serverless processing error:', err.response?.data || err.message);
+    }
+    return res.sendStatus(200);
+  }
+
+  res.sendStatus(200);
   processIncomingPayload(req.body).catch((err) =>
     console.error('[Webhook] Async processing error:', err.response?.data || err.message)
   );
